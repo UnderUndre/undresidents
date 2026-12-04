@@ -1,0 +1,261 @@
+{
+  "meta": {
+    "title": "Akdeniz Residence — Site ve Yönetim Portalı Demosu",
+    "description": "Türkiye'deki siteler için iki dilli (TR/RU) etkileşimli demo: duyurular, acil iletişim, arıza talepleri ve site yönetimi paneli."
+  },
+  "banner": {
+    "demoBadge": "DEMO ORTAMI",
+    "demoNotice": "Etkileşimli demo. Tüm veriler sentetiktir ve yalnızca sizin oturumunuzda 30 dakika saklanır. Gerçek kişisel veri girmeyiniz.",
+    "resetDemo": "Demoyu sıfırla",
+    "resetting": "Sıfırlanıyor...",
+    "resetSuccess": "Oturum başlangıç verilerine sıfırlandı",
+    "switchToResident": "Sakin Modu",
+    "switchToManagement": "Yönetim Paneli",
+    "home": "Başlangıç"
+  },
+  "landing": {
+    "complexName": "Akdeniz Residence · Alanya / Antalya",
+    "eyebrow": "İki Dilli Site Portalı · TR / RU",
+    "title": "Asansörde tek bir QR kod — sakinler her şeyi kendi dilinde anlar, yönetim WhatsApp karmaşasından kurtulur",
+    "subtitle": "Kayıt olmadan her iki senaryoyu 2 dakikada deneyin: sakin olarak talep açın ve site yönetimi panelinden Türkçe yanıtlayın.",
+    "residentCard": {
+      "badge": "Sakin Senaryosu",
+      "title": "Site sakiniyim",
+      "description": "Acil duyurular, 7/24 güvenlik ve teknik servis numaraları, şifresiz arıza bildirimi ve anlık durum takibi.",
+      "cta": "Sakin portalını aç"
+    },
+    "managementCard": {
+      "badge": "Site Yönetimi Senaryosu",
+      "title": "Site yönetimini temsil ediyorum",
+      "description": "Filtreli talep kuyruğu, hazır TR ↔ RU yanıt şablonları, acil duyuru yayını ve pilot başvuru formu.",
+      "cta": "Yönetim panelini aç"
+    },
+    "highlights": {
+      "noAuthTitle": "Sakinler için şifresiz giriş",
+      "noAuthDesc": "Lobideki QR kod ile anında erişim, 128-bit özel takip bağlantısı ile durum izleme.",
+      "zeroPiiTitle": "KVKK uyumlu mimari",
+      "zeroPiiDesc": "Kimlik/pasaport yüklemesi yok, yurt dışına veri aktarımı yok, Türkiye içi barındırma.",
+      "bilingualTitle": "Türkçe ve Rusça hazır",
+      "bilingualDesc": "Kaynak dil etiketi, hazır yanıt şablonları ve tek tıkla orijinal metni görüntüleme."
+    }
+  },
+  "resident": {
+    "nav": {
+      "home": "Ana Sayfa",
+      "announcements": "Duyurular",
+      "contacts": "İletişim",
+      "newTicket": "Sorun Bildir"
+    },
+    "home": {
+      "title": "Sakin Portalı · Akdeniz Residence",
+      "subtitle": "Güncel site duyuruları, hızlı iletişim numaraları ve site yönetimine doğrudan arıza bildirimi.",
+      "emergencyHeading": "Aktif Acil Duyurular",
+      "noEmergencies": "Şu anda aktif bir acil kesinti veya arıza bildirimi bulunmamaktadır — tüm sistemler normal çalışıyor.",
+      "quickActions": "Hızlı İşlemler",
+      "reportIssueTitle": "Sorun Bildir",
+      "reportIssueDesc": "Aydınlatma, su sızıntısı, asansör veya temizlik — kayıt ve şifre olmadan.",
+      "contactsTitle": "İletişim ve 7/24 Güvenlik",
+      "contactsDesc": "Güvenlik, teknik servis, asansör bakımı ve yönetime tek dokunuşla arama.",
+      "announcementsTitle": "Tüm Site Duyuruları",
+      "announcementsDesc": "Planlı bakım, kesintiler ve site kuralları TR ve RU dillerinde.",
+      "latestAnnouncements": "Son Duyurular",
+      "viewAll": "Tümünü gör",
+      "recentTickets": "Örnek Talepler (Durum Takibi)",
+      "emergency112": "Hayati tehlike, yangın veya tıbbi acil durumlarda derhal 112 Acil Çağrı Merkezi'ni arayınız."
+    },
+    "announcements": {
+      "title": "Site Duyuruları",
+      "subtitle": "Site Yönetimi'nden önemli bildirimler. Demo oturumunuzda eklediğiniz duyurular en üstte görünür.",
+      "emergencyTag": "ACİL",
+      "sessionTag": "Demo oturumunuz",
+      "autoTranslatedBadge": "Demo otomatik çeviri",
+      "fallbackBanner": "Türkçe çeviri henüz eklenmedi — orijinal Rusça metin gösteriliyor.",
+      "showOriginal": "Orijinali göster",
+      "hideOriginal": "Orijinali gizle",
+      "publishedAt": "Yayınlandı",
+      "expiresAt": "Geçerlilik",
+      "expiredBadge": "Süresi doldu",
+      "showExpired": "Süresi dolanları göster",
+      "hideExpired": "Süresi dolanları gizle",
+      "empty": "Şu anda aktif duyuru bulunmamaktadır."
+    },
+    "contacts": {
+      "title": "Site İletişim Rehberi",
+      "subtitle": "Hızlı arama senaryosunu test etmek için sentetik demo telefon numaraları.",
+      "callNow": "Ara",
+      "emergency112Title": "Türkiye Acil Çağrı Merkezi — 112",
+      "emergency112Body": "Yangın, gaz kokusu, can güvenliği veya acil sağlık durumlarında doğrudan 112'yi arayınız. Site portalı resmi acil çağrı hatlarının yerine geçmez.",
+      "categories": {
+        "emergency": "Acil Durumlar",
+        "security": "7/24 Güvenlik",
+        "management": "Site Yönetimi",
+        "technical": "Teknik Servis"
+      }
+    },
+    "ticketForm": {
+      "title": "Sorun Bildir",
+      "subtitle": "Talebiniz anında demo oturumunuzdaki yönetim paneli kuyruğuna düşer.",
+      "zeroPiiWarningTitle": "Kişisel veri girmeyiniz",
+      "zeroPiiWarningBody": "Demo ortamında ad-soyad, daire numarası, telefon, e-posta veya kimlik bilgisi yazmayınız. Yalnızca blok, kat veya ortak alan belirtiniz.",
+      "categoryLabel": "Sorun kategorisi",
+      "locationLabel": "Blok / kat / ortak alan",
+      "locationPlaceholder": "Örn: B Blok, 4. kat, asansör önü",
+      "descriptionLabel": "Sorun açıklaması",
+      "descriptionPlaceholder": "Ne olduğunu kısaca açıklayınız (en az 10 karakter)...",
+      "presetPhotoLabel": "Demo fotoğrafı (hazır örnek seçin)",
+      "presetPhotoHint": "KVKK ve güvenlik nedeniyle demoda dosya yükleme kapalıdır — hazır örnek görsellerden birini seçebilirsiniz.",
+      "noPhoto": "Fotoğrafsız",
+      "submit": "Talebi Gönder",
+      "submitting": "Gönderiliyor...",
+      "errorRateLimit": "Çok fazla ardışık gönderim yapıldı. Lütfen 60 saniye bekleyiniz.",
+      "errorQuotaTitle": "Demo oturum limitine ulaşıldı (20 talep)",
+      "errorQuotaBody": "Test taleplerini temizlemek ve devam etmek için demoyu sıfırlayın.",
+      "errorGeneric": "Talep gönderilemedi. Girdiğiniz bilgiler formda korundu — lütfen tekrar deneyin.",
+      "categories": {
+        "lighting": "Aydınlatma",
+        "plumbing": "Tesisat / su sızıntısı",
+        "elevator": "Asansör",
+        "cleaning": "Temizlik",
+        "other": "Diğer"
+      },
+      "presets": {
+        "lamp": "Sönen lamba",
+        "leak": "Su sızıntısı",
+        "elevator": "Asansör arızası",
+        "trash": "Ortak alan çöpü"
+      }
+    },
+    "ticketStatus": {
+      "title": "Talep Durumu",
+      "tokenLabel": "Takip kodu",
+      "notFoundTitle": "Talep bulunamadı",
+      "notFoundBody": "Bağlantıyı kontrol ediniz veya yeni bir demo talebi oluşturunuz. Diğer oturumların talepleri izoledir.",
+      "backToPortal": "Sakin portalına dön",
+      "openInManagement": "Yönetim olarak yanıtla →",
+      "stepperTitle": "İşlem Aşamaları",
+      "detailsTitle": "Talep Detayları",
+      "replyTitle": "Site Yönetimi Yanıtı",
+      "noReplyYet": "Site yönetimi henüz herkese açık bir yanıt eklemedi. Yönetim paneline geçerek bu talebi hemen yanıtlayabilirsiniz.",
+      "autoTranslatedBadge": "Demo otomatik çeviri",
+      "showOriginal": "Orijinali göster",
+      "hideOriginal": "Orijinali gizle",
+      "statuses": {
+        "RECEIVED": "Alındı",
+        "IN_PROGRESS": "İşlemde",
+        "RESPONDED": "Yanıtlandı",
+        "CLOSED": "Kapatıldı"
+      }
+    }
+  },
+  "management": {
+    "nav": {
+      "overview": "Yönetim Özeti",
+      "tickets": "Talep Kuyruğu",
+      "newAnnouncement": "Yeni Duyuru",
+      "previewAsResident": "Sakin gözüyle gör"
+    },
+    "overview": {
+      "eyebrow": "Site Yönetimi Paneli · Demo",
+      "title": "İki dilde gelen tüm talepleri ve duyuruları mesaj karmaşası olmadan yönetin",
+      "subtitle": "Talep kuyruğunu inceleyin, TR ↔ RU şablonlarla yanıtlayın, acil duyuru yayınlayın ve siteniz için pilot başvurusunda bulunun.",
+      "primaryCta": "Sitemiz için pilot talep et",
+      "openQueueCta": "Talep kuyruğunu aç",
+      "createAnnouncementCta": "Duyuru yayınla",
+      "fakeDoorCta": "WhatsApp / Telegram entegrasyonu (detayları gör)",
+      "kpiOpenTickets": "Oturumdaki aktif talepler",
+      "kpiActiveAnnouncements": "Aktif duyurular",
+      "kpiLanguages": "Arayüz dilleri",
+      "workflowHint": "İpucu: Kuyruktaki herhangi bir talebi yanıtlayın ve ardından «Sakin gözüyle gör» düğmesine tıklayarak sonucu sakinin dilinde inceleyin."
+    },
+    "tickets": {
+      "title": "Sakin Talep Kuyruğu",
+      "subtitle": "Demo oturumunuzdaki talepler en üstte listelenir. Örnek (seed) talepleri düzenlemek yalnızca kendi oturumunuzda kopya oluşturur.",
+      "filterStatus": "Durum",
+      "filterCategory": "Kategori",
+      "filterLanguage": "Sakin dili",
+      "all": "Tümü",
+      "resetFilters": "Filtreleri sıfırla",
+      "emptyFiltered": "Seçilen filtrelere uygun talep bulunamadı.",
+      "openDrawer": "Yanıtla / Durum",
+      "previewResident": "Sakin görünümü",
+      "drawerTitle": "Talep İşlemi",
+      "statusLabel": "Talep durumu",
+      "templatesLabel": "Hazır iki dilli yanıt şablonları",
+      "replyTrLabel": "Türkçe yanıt (TR)",
+      "replyRuLabel": "Rusça yanıt (RU)",
+      "simulateTrToRu": "Otomatik çeviriyi simüle et (TR → RU)",
+      "simulateRuToTr": "Otomatik çeviriyi simüle et (RU → TR)",
+      "saveChanges": "Yanıtı ve durumu kaydet",
+      "saving": "Kaydediliyor...",
+      "savedSuccess": "Değişiklikler demo oturumunuza kaydedildi",
+      "close": "Kapat"
+    },
+    "announcementForm": {
+      "title": "Yeni Duyuru Yayınla",
+      "subtitle": "Duyuru anında demo oturumunuzdaki sakin portalında görünür.",
+      "templatesLabel": "Hazır iki dilli şablonlar",
+      "sourceLangLabel": "Kaynak dil",
+      "titleTrLabel": "Başlık (TR)",
+      "titleRuLabel": "Başlık (RU)",
+      "bodyTrLabel": "Duyuru metni (TR)",
+      "bodyRuLabel": "Duyuru metni (RU)",
+      "simulateButton": "Diğer dile otomatik çeviriyi simüle et",
+      "emergencyLabel": "Acil duyuru olarak işaretle (ana sayfada kırmızı uyarı bandında göster)",
+      "expiresLabel": "Geçerlilik süresi (saat, 1 ile 720 arası)",
+      "submit": "Demo oturumunda yayınla",
+      "submitting": "Yayınlanıyor...",
+      "successTitle": "Duyuru yayınlandı",
+      "successBody": "Artık demo oturumunuzdaki sakin portalında en üstte görünmektedir.",
+      "viewAsResident": "Sakin gözüyle kontrol et",
+      "quotaTitle": "Demo oturum limitine ulaşıldı (10 duyuru)",
+      "quotaBody": "Test duyurularını temizlemek için demoyu sıfırlayın."
+    },
+    "fakeDoor": {
+      "title": "WhatsApp / Telegram Entegrasyonu — 2026 KVKK Durumu",
+      "badge": "KVKK · 2026/348 Sayılı Karar",
+      "body": "Sakin verilerinin açık rıza olmaksızın yurt dışı merkezli mesajlaşma uygulamalarına aktarılması KVKK Madde 9 (yurt dışına aktarım) ve 2026/348 sayılı veri minimizasyonu ilkelerine aykırıdır. Ticari pilotta kişisel veri aktarmayan, Türkiye içi sunucuda çalışan güvenli bildirim köprüsü kuruyoruz — bu ihtiyacı pilot formunda işaretleyebilirsiniz.",
+      "cta": "Pilot başvuru formuna git",
+      "close": "Anlaşıldı"
+    },
+    "pilot": {
+      "title": "Siteniz İçin Pilot Talep Edin",
+      "subtitle": "Sitenizin temel bilgilerini doldurun. Başvurunun ardından operatör akışı ve site materyalleri için 20 dakikalık ön değerlendirme yapıyoruz.",
+      "tierLabel": "Pilot başlangıç modeli",
+      "tierPaidTitle": "Ücretli Pilot (Öncelikli Kurulum)",
+      "tierPaidDesc": "5 iş gününde sitenize özel kurulum, asansör QR afişleri, operatör eğitimi ve 30. günde KPI raporu.",
+      "tierDiscussTitle": "Pilot Koşullarını Görüşelim",
+      "tierDiscussDesc": "KVKK mimarisi sunumu ve yönettiğiniz site portföyüne göre maliyet değerlendirmesi.",
+      "companyLabel": "Site veya Yönetim Şirketi Adı",
+      "companyPlaceholder": "Örn: Alanya Marina Site Yönetimi",
+      "cityLabel": "Şehir / İlçe",
+      "cityPlaceholder": "Antalya / Alanya / Mersin",
+      "objectCountLabel": "Site / proje sayısı (1–500)",
+      "unitCountLabel": "Toplam bağımsız bölüm / daire (1–50000)",
+      "languagesLabel": "Gerekli diller (örn: TR, RU, EN)",
+      "currentToolLabel": "Talepleri şu an nasıl topluyorsunuz?",
+      "currentToolPlaceholder": "WhatsApp grubu, telefon, Excel, Apsiyon...",
+      "roleLabel": "Göreviniz",
+      "rolePlaceholder": "Site Müdürü / Yönetim Kurulu Başkanı / Direktör",
+      "hasOperatorLabel": "Talepleri takip edecek atanmış bir operatör / görevli bulunuyor",
+      "needsWhatsappLabel": "KVKK uyumlu WhatsApp / Telegram bildirim köprüsü gerekiyor",
+      "painLabel": "En büyük operasyonel zorluk (opsiyonel)",
+      "painPlaceholder": "Örn: Farklı dillerdeki taleplerin %70'i mesajlarda kayboluyor...",
+      "contactNameLabel": "Yetkili Ad Soyad",
+      "contactNamePlaceholder": "Adınız ve soyadınız",
+      "contactPhoneOrEmailLabel": "Telefon (WhatsApp) veya E-posta",
+      "contactPhoneOrEmailPlaceholder": "+90 5XX XXX XX XX veya email@sirket.com.tr",
+      "kvkkCheckboxPrefix": "",
+      "kvkkLinkText": "KVKK Aydınlatma Metni",
+      "kvkkCheckboxSuffix": "'ni okudum ve pilot başvurum kapsamında benimle iletişime geçilmesini onaylıyorum.",
+      "kvkkModalTitle": "KVKK Aydınlatma Metni (v1.0-2026-12)",
+      "kvkkModalBody": "6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 10. maddesi uyarınca, bu formda paylaştığınız kurumsal iletişim bilgileri (ad-soyad, kurum adı, telefon veya e-posta, site ölçek bilgileri) yalnızca pilot proje talebinizi değerlendirmek ve sizinle iletişime geçmek amacıyla işlenir. Verileriniz Türkiye'deki izole veritabanında saklanır, üçüncü taraflara veya yurt dışına aktarılmaz ve KVKK Madde 11 kapsamındaki haklarınız doğrultusunda talebiniz üzerine silinir.",
+      "submit": "Pilot Başvurusunu Gönder",
+      "submitting": "Başvuru gönderiliyor...",
+      "successTitle": "Pilot Başvurunuz Alındı",
+      "successRefLabel": "Referans No",
+      "successNextSteps": "Sonraki adım: operatör hazırlığı ve site materyallerinin (iletişim rehberi ve duyuru şablonları) kontrolü. Belirttiğiniz iletişim kanalı üzerinden size dönüş yapılacaktır.",
+      "errorRateLimit": "Çok sık gönderim yapıldı. Lütfen 60 saniye bekleyiniz.",
+      "errorGeneric": "Lütfen zorunlu alanları ve KVKK onay kutusunu kontrol ediniz."
+    }
+  }
+}

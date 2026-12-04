@@ -20,8 +20,8 @@ export const examplePage: Partial<Page> = {
           type: 'link',
           children: [{ text: 'Log in to the admin panel' }],
           linkType: 'custom',
-          newTab: true,
-          url: 'http://localhost:3000/admin',
+          newTab: false,
+          url: '/admin',
         },
         {
           text: ' and click "preview" to return to this page and view the latest draft content in Next.js preview mode. To make additional changes to the draft, click "save draft" before returning to the preview.',

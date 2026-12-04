@@ -20,10 +20,10 @@ export const Pages: CollectionConfig = {
     preview: ({ slug, collection }: { slug: string; collection: CollectionSlug }) => {
       const encodedParams = new URLSearchParams({
         path: `/${slug}`,
-        previewSecret: process.env.PREVIEW_SECRET || '',
+        previewSecret: process.env.PREVIEW_SECRET || 'dev-preview-secret',
       } satisfies PreviewSearchParams)
 
-      return `${process.env.NEXT_PUBLIC_SERVER_URL}/preview?${encodedParams.toString()}`
+      return `${process.env.NEXT_PUBLIC_SERVER_URL || ''}/preview?${encodedParams.toString()}`
     },
     useAsTitle: 'title',
   },

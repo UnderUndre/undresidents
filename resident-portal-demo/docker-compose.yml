@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: resident_portal_demo
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-demo_change_me}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U demo -d resident_portal_demo']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - '3000:3000'
+    environment:
+      DATABASE_URI: postgres://demo:${POSTGRES_PASSWORD:-demo_change_me}@postgres:5432/resident_portal_demo
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET}
+      SANDBOX_COOKIE_SECRET: ${SANDBOX_COOKIE_SECRET}
+      CLIENT_IP_SOURCE: proxy
+      PILOT_ALERT_WEBHOOK_URL: ${PILOT_ALERT_WEBHOOK_URL:-}
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-https://demo.example.tr}
+      REPLICA_COUNT: '1'
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+volumes:
+  pgdata:

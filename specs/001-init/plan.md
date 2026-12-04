@@ -12,7 +12,7 @@
 | Dimension | Selection | Rationale / Constraints |
 | :--- | :--- | :--- |
 | **Runtime & Framework** | Node.js 22 LTS + Next.js 16 (App Router) + React 19 + TypeScript (strict) | Единый стек с `undreseller` позволяет точечно перенести проверенные утилиты без освоения нового стека в 5-дневный срок. |
-| **CMS / Backend Core** | Payload CMS 3 (`>= 3.93.0`, `blank` template, **MIT**) | Чистая установка без `templates/website`, без `@payloadcms/plugin-form-builder` и без `richtext-lexical` в пользовательских полях. Минимальная поверхность атаки. |
+| **CMS / Backend Core** | Payload CMS 3 (`3.94.2` exact pin, `blank` template, **MIT**) | Чистая установка без `templates/website`, без `@payloadcms/plugin-form-builder` и без `richtext-lexical` в пользовательских полях. Точный пин исключает `GHSA-9wh8-6gp5-gx53`, `GHSA-j4q6-g29w-5cmg`, `GHSA-wc63-5fg7-7r49`. |
 | **Database** | PostgreSQL 16 (single instance on Turkish VPS) | Нативный адаптер `@payloadcms/db-postgres`, строгий ACID для `PilotRequest` (`RPO = 0`), физическая локализация в Турции (соблюдение KVKK Art. 9). |
 | **UI & Styling** | Tailwind CSS + `shadcn/ui` (минимальный набор: Button, Card, Input, Select, Dialog, Badge) | Быстрая сборка mobile-first интерфейса (`320px–2560px`, тач-зоны `>= 44x44px`, A11y из коробки). |
 | **Localization (i18n)** | `next-intl` (строго `ru` и `tr`) | Перенос проверенного конфига из `undreseller`. Поддержка турецкой диакритики (`ğüşıöçİ`), переключение языка без потери открытого роута. |
@@ -46,10 +46,10 @@
 | **I–V (Source of Truth, SemVer, Token Economy)** | **PASS** | Новый продуктовый репозиторий не затрагивает генерацию `.claude/` и пайплайн `clai-helpers`. |
 | **VI (Cross-AI Review Gate)** | **REQUIRED** | До `/speckit.implement` план и задачи пройдут `/speckit.analyze` + 2 внешних `/speckit.review`. |
 | **VII (Artifact Versioning)** | **PASS** | Снапшоты тегов зафиксированы для `spec`, `clarify`, `requirements-audit`; будет создан `plan/001-init/v1`. |
-| **VII-B (Business Plan Gate)** | **ACTION REQUIRED** | Коммерческий прототип требует `docs/business-plan.md` или явного `specs/001-init/business-plan-waiver.md` до merge planning PR. |
+| **VII-B (Business Plan Gate)** | **PASS (Waiver Filed)** | Оформлен `specs/001-init/business-plan-waiver.md` до закрытия планирования и реализации (обязует оформить `docs/business-plan.md` при переходе в `002-*` после вердикта `CONTINUE`). |
 | **IX (Two-Phase Review Flow)** | **PASS** | Вся проектная документация ведётся в ветке `specs/001-init`; код пойдёт в `<slug>` после слияния. |
-| **X (Zero-Downtime Expand/Contract)** | **PASS** | Первичная схема создаётся аддитивно (Phase 1 Expand); стратегия 4-фазной эволюции зафиксирована в `data-model.md` на случай доработок. |
-| **XI (Spike Governance & Disposal)** | **JUSTIFIED EXCEPTION** | Стандартный R&D-спайк ограничен `<= 2 дней`, однако данная фича является 5-дневным валидационным коммерческим демо (`A-04`). **Mandatory Code Disposal** соблюдён на 100%: код прототипа запрещено переносить напрямую в боевой пилот после гейта `CONTINUE`. |
+| **X (Zero-Downtime Expand/Contract)** | **PASS** | Первичная схема создаётся аддитивно (Phase 1 Expand); стратегия 4-фазной эволюции зафиксирована в `data-model.md`, включая тест down-migration rollback. |
+| **XI (Spike Governance & Disposal)** | **PASS (Phase 0 Experiment)** | Классифицировано как ограниченный **Phase 0 Product Validation Experiment** (`--override-gate: 5 working days`, оформлено в `business-plan-waiver.md`, без конфликта с 2-дневным лимитом R&D-спайка XI.1). Добровольный **Mandatory Code Disposal** (`A-04`) соблюдён на 100%. |
 | **XII (QA & Test Artifact Contour)** | **PASS** | Гейт 2.5 (`requirements-audit`) = `PASS`; `preliminary-rtm.md` создан; далее `/speckit.test-design` и `/speckit.qa-signoff`. |
 | **XIII (Agent Execution Safety Valves)** | **N/A** | Портал жителей не выполняет произвольный код или shell-команды ИИ-агентов. |
 | **XIV (Stage Checklists Selection)** | **BOUND** | Выбраны обязательные чеклисты для `/speckit.qa-signoff` (см. таблицу ниже). |
@@ -105,14 +105,14 @@
 ## 6. Observability & Operational Readiness Review (ORR)
 
 * **Structured PII-Free Logging**: JSON-логи в `stdout` (сбор Docker json-file driver с ротацией `max-size: 10m`, `max-file: 3`). Строгий запрет на логирование полей `contactName`, `contactPhoneOrEmail`, `description_*`, `primaryPain`, `Cookie`, `Authorization`. Логируются только `requestId`, `route`, `statusCode`, `latencyMs`, `sandboxSessionHash` (SHA-256 prefix 8 chars), `errorCode`.
-* **SLO / SLI Metrics**:
-  * `SLI-1 (Latency)`: гистограмма времени ответа API-роутов (`p95 <= 400ms`, `p99 <= 800ms`).
-  * `SLI-2 (Error Rate)`: доля `5xx` ответов `< 0.5%` в период 10-дневных показов.
-  * `SLI-3 (Conversion Pipeline Health)`: счётчик `pilot_request_saved_total` против `pilot_notification_failed_total`.
+* **SLO / SLI Metrics (`src/lib/observability/metrics.ts`)**:
+  * `SLI-1 (Latency)`: программная эмиссия `latencyMs` гистограмм по API-роутам (`p95 <= 400ms`, `p99 <= 800ms`) в структурированный JSON-лог и `/api/health`.
+  * `SLI-2 (Error Rate)`: программный счётчик `5xx` ответов (`< 0.5%` в период 10-дневных показов).
+  * `SLI-3 (Conversion Pipeline Health)`: программные счётчики `pilot_request_saved_total` против `pilot_notification_failed_total`.
 * **Backup, RTO & RPO**:
   * `PilotRequests` (RPO = 0): синхронный коммит в PostgreSQL 16 (WAL enabled) + cron `pg_dump` каждые 6 часов в зашифрованный локальный архив на турецком VPS.
   * `RTO <= 15 минут`: контейнеризированный перезапуск (`docker compose up -d --force-recreate`), предсобранный Docker-образ на сервере + локальный офлайн-инстанс и 3-минутная видеозапись happy path на ноутбуке/телефоне для гарантированного показа при падении мобильной сети на объекте.
-* **Rollback Procedure**: При неудачном деплое переключение Docker-тега на предыдущий стабильный образ + откат аддитивной миграции (по протоколу Expand/Contract старый код совместим со схемой Phase 1).
+* **Rollback Procedure**: При неудачном деплое переключение Docker-тега на предыдущий стабильный образ + проверенный откат аддитивной миграции (`down` в `0001_initial_expand.ts`).
 
 ---
 

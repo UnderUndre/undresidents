@@ -7,7 +7,7 @@
 
 ## Decision 1: Backend & CMS Foundation (Blank Payload 3 vs. Undreseller Fork vs. Templates/Website vs. PocketBase)
 
-* **Decision**: Поднять чистый проект на **Payload CMS 3 (`>= 3.93.0`, шаблон `blank`) + Next.js 16 + PostgreSQL 16** и точечно скопировать ровно 4 проверенных инфраструктурных файла из `undreseller` (`rateLimiter.ts`, `clientIp.ts`, конфиг `next-intl`, `Dockerfile`).
+* **Decision**: Поднять чистый проект на **Payload CMS 3 (`3.94.2` exact pin, шаблон `blank`) + Next.js + PostgreSQL 16** и точечно скопировать ровно 4 проверенных инфраструктурных файла из `undreseller` (`rateLimiter.ts`, `clientIp.ts`, конфиг `next-intl`, `Dockerfile`).
 * **Rationale**:
   1. Убирает ~40 часов паразитной работы по вырезанию 17 коллекций бронирования, Stripe, 9 фоновых задач и миграций `BL-1703` из `undreseller`.
   2. Исключает риски `templates/website` (`@payloadcms/plugin-form-builder` с историей CVE-2026-105857 и тяжёлого `richtext-lexical` с GHSA-9wh8-6gp5-gx53).
@@ -31,15 +31,15 @@
 * **Decision**: Гибридный детерминированный подход без внешних облачных API перевода: 3 предпереведённых шаблона ответов/объявлений УК + ручные поля `TR`/`RU` + локальная функция симуляции автоперевода (словарь типовых ЖК-фраз с явным бейджем `[Демо-автоперевод]`) + fallback на оригинал (`FR-02`).
 * **Rationale**: Нулевой риск отказа сети/лимитов внешнего API на демонстрации, нулевые расходы, нулевая трансграничная передача данных (соблюдение KVKK Art. 9).
 
-## Decision 4: Spike Governance (ISO/IEC/IEEE 12207 Decision Management)
+## Decision 4: Phase 0 Experiment Governance (ISO/IEC/IEEE 12207 Decision Management)
 
-* **Timebox**: Строго **5 рабочих дней** (~35–39 инженерных часов) на сборку + 1 день QA/Freeze + отдельный 10-дневный цикл полевых показов (Такт 2) без разработки новых фич.
+* **Classification & Timebox**: Классифицировано как **Phase 0 Commercial Validation Experiment** (оформлен `specs/001-init/business-plan-waiver.md` с `--override-gate` на **5 рабочих дней**, ~35–39 инженерных часов) + 1 день QA/Freeze + отдельный 10-дневный цикл полевых показов (Такт 2) без разработки новых фич.
 * **Quantitative Verification Metrics**:
   * API Latency: `p95 <= 400 мс`, `p99 <= 800 мс`, мобильный LCP `<= 2.0 с`.
   * Concurrency: `>= 30 RPS` при `50` параллельных изолированных сессиях, потребление RAM контейнером приложения `<= 512 MB`.
   * Security: `0` успешных проходов IDOR, cross-session read и multipart upload (`HTTP 415`).
   * Field Conversion: `>= 1` подтверждённый пилотный объект с оператором на выборке `16–20` квалифицированных ЛПР.
-* **Spike Disposal Path (MANDATORY DELETION PROTOCOL — Constitution Principle XI)**:
+* **Voluntary Disposal Path (MANDATORY DELETION PROTOCOL — A-04)**:
   * Данный репозиторий `resident-portal-demo` является изолированным валидационным прототипом.
   * Прямое слияние или копипаст «сырого» песочного кода (`sandboxSessionId`, `DemoTickets` без реальной auth-модели, локальный симулятор перевода) в боевую ветку продакшн-продукта **строго запрещено**.
   * При вердикте `CONTINUE` после Такта 2 запускается чистый цикл `/speckit.specify` → `/speckit.plan` для боевого Pilot MVP (с реальными сущностями `Complex`, `Unit`, `ResidentMembership`, строгим RBAC и официальным договором *Veri Sorumlusu / Veri İşleyen*), а демо-стенд архивируется исключительно как пресейл-витрина.

@@ -82,7 +82,11 @@
   "website": ""
 }
 ```
-  * **Responses**: `201 Created` | `400 Bad Request` | `422 Unprocessable Entity` (квота `10` объявлений на сессию) | `429 Too Many Requests`.
+  * **Constraints**:
+  * `titleTr` / `titleRu`: `3..150` chars (для `sourceLanguage` обязательно; второе поле опционально).
+  * `bodyTr` / `bodyRu`: `10..2000` chars (для `sourceLanguage` обязательно; второе поле опционально).
+  * `expiresInHours`: целое число от `1` до `720` часов (до 30 дней; по умолчанию `24`).
+* **Responses**: `201 Created` | `400 Bad Request` | `422 Unprocessable Entity` (квота `10` объявлений на сессию) | `429 Too Many Requests`.
 
 ---
 

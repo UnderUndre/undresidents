@@ -11,15 +11,21 @@ import { Gutter } from '../Gutter'
 import classes from './index.module.scss'
 
 export async function Header() {
-  const payload = await getPayload({ config: configPromise })
+  let navItems: NonNullable<MainMenu['navItems']> = []
 
-  const header: MainMenu = await payload.findGlobal({
-    slug: 'main-menu',
-    depth: 1,
-    overrideAccess: true,
-  })
+  try {
+    const payload = await getPayload({ config: configPromise })
 
-  const navItems = header?.navItems || []
+    const header: MainMenu = await payload.findGlobal({
+      slug: 'main-menu',
+      depth: 1,
+      overrideAccess: true,
+    })
+
+    navItems = header?.navItems || []
+  } catch {
+    navItems = []
+  }
 
   return (
     <header className={classes.header}>

@@ -83,14 +83,30 @@
 
 ---
 
+## Resolution Log (2026-12-04)
+
+All 7 actionable findings (`D1`, `G1`, `D2`, `I1`, `M1`, `F1`, `C1`) were accepted and resolved prior to implementation:
+- **D1 (CRITICAL) — RESOLVED**: Created `specs/001-init/business-plan-waiver.md`, updated `plan.md §3` (`VII-B: PASS (Waiver Filed)`), and closed `T005` as a pre-planning check.
+- **G1 (CRITICAL) — RESOLVED**: Added explicit fan-in dependencies `T009 + T015 + T016 + T017 + T023 → T025` in `tasks.md` to prevent parallel write races on `announcements/route.ts` and `tickets/[token]/route.ts`.
+- **D2 (HIGH) — RESOLVED**: Reclassified 001-init in `plan.md §3`, `research.md §4`, and `business-plan-waiver.md` as a **Phase 0 Commercial Validation Experiment** with `--override-gate: 5 working days` and voluntary `A-04` disposal protocol.
+- **I1 (HIGH) — RESOLVED**: Exact-pinned `payload` and `@payloadcms/*` to `"3.94.2"` (no `^`/`>=`) in `plan.md`, `research.md`, `tasks.md`, and `package.json`, with explicit 2026 GHSA verification in `T002`.
+- **M1 (HIGH) — RESOLVED**: Added programmatic SLI metrics (`src/lib/observability/metrics.ts`: `latencyMs`, 5xx counter, `pilot_request_saved_total`, `pilot_notification_failed_total`) in `T011`/`plan.md §6` and down-migration rollback verification in `T008`/`T041`.
+- **F1 (MEDIUM) — RESOLVED**: Fixed `15` → `16` behavioral telemetry events in `spec.md` (`FR-11` and `§7`).
+- **C1 (MEDIUM) — RESOLVED**: Bounded `expiresInHours` to integer `1..720` hours (up to 30 days) in `spec.md (FR-08)`, `contracts/api-contract.md §4`, and `tasks.md (T025)`.
+- **F2 (LOW) — ACKNOWLEDGED**: Design-level auxiliary fields in `data-model.md` kept as-is without conflict.
+
+---
+
 ## VERDICT
 
 ```yaml
-verdict: CRITICAL
+verdict: PASS_AFTER_REMEDIATION
 reviewer: analyze
 reviewed_at: 2026-12-04T12:10:00Z
+remediated_at: 2026-12-04T13:55:00Z
 commit: UNCOMMITTED_WORKING_TREE
-critical_count: 2
-high_count: 3
-medium_count: 2
+critical_count: 0
+high_count: 0
+medium_count: 0
 low_count: 1
+```

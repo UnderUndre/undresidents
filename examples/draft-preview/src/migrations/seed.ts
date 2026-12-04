@@ -1,10 +1,11 @@
-import type { MigrateUpArgs } from '@payloadcms/db-mongodb'
+import type { MigrateUpArgs } from '@payloadcms/db-sqlite'
+import type { Payload } from 'payload'
 
 import { home } from '../seed/home'
 import { examplePage } from '../seed/page'
 import { examplePageDraft } from '../seed/pageDraft'
 
-export async function up({ payload }: MigrateUpArgs): Promise<void> {
+export async function seed(payload: Payload): Promise<void> {
   await payload.create({
     collection: 'users',
     data: {
@@ -34,7 +35,9 @@ export async function up({ payload }: MigrateUpArgs): Promise<void> {
     overrideAccess: true,
   })
 
-  const homepageJSON = JSON.parse(JSON.stringify(home).replace('{{DRAFT_PAGE_ID}}', examplePageID))
+  const homepageJSON = JSON.parse(
+    JSON.stringify(home).replace('{{DRAFT_PAGE_ID}}', String(examplePageID)),
+  )
 
   const { id: homePageID } = await payload.create({
     collection: 'pages',
@@ -79,11 +82,15 @@ export async function up({ payload }: MigrateUpArgs): Promise<void> {
             type: 'custom',
             label: 'Dashboard',
             reference: undefined,
-            url: 'http://localhost:3000/admin',
+            url: '/admin',
           },
         },
       ],
     },
     overrideAccess: true,
   })
+}
+
+export async function up({ payload }: MigrateUpArgs): Promise<void> {
+  await seed(payload)
 }

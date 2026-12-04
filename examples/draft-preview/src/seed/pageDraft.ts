@@ -18,8 +18,8 @@ export const examplePageDraft: Partial<Page> = {
           type: 'link',
           children: [{ text: 'Log out' }],
           linkType: 'custom',
-          newTab: true,
-          url: 'http://localhost:3000/admin/logout',
+          newTab: false,
+          url: '/admin/logout',
         },
         {
           text: ' or click "exit preview mode" from the Payload Admin Bar to see the latest published content. To make additional changes to the draft, click "save draft" before returning to the preview.',

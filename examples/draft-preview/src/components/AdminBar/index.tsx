@@ -41,7 +41,7 @@ export const AdminBar: React.FC<{
             logo: classes.logo,
             user: classes.user,
           }}
-          cmsURL={process.env.NEXT_PUBLIC_SERVER_URL}
+          cmsURL={process.env.NEXT_PUBLIC_SERVER_URL || ''}
           collectionSlug={collection}
           collectionLabels={{
             plural: collectionLabels[collection]?.plural || 'Pages',
@@ -50,7 +50,7 @@ export const AdminBar: React.FC<{
           logo={<Title />}
           onAuthChange={onAuthChange}
           onPreviewExit={() => {
-            fetch('/next/exit-preview')
+            fetch('/exit-preview')
               .then(() => {
                 router.push('/')
                 router.refresh()
