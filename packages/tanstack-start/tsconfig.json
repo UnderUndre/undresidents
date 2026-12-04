@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "strict": true
+  },
+  "references": [
+    { "path": "../payload" },
+    { "path": "../ui" },
+    { "path": "../translations" },
+    { "path": "../graphql" }
+  ]
+}
