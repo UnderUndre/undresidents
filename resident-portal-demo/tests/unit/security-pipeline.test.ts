@@ -14,7 +14,7 @@ import {
 import { runMutatingGuard } from '@/lib/security/guards'
 import { clearIdempotencyStore } from '@/lib/security/idempotency'
 import { resetRateLimitStore } from '@/lib/security/rateLimiter'
-import { down as migrationDown, up as migrationUp } from '@/migrations/0001_initial_expand'
+import { down as migrationDown, up as migrationUp } from '@/migrations/20261211_144334_initial_expand'
 
 const simpleSchema = z
   .object({

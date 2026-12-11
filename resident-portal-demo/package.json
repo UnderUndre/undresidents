@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Multilingual Resident Portal Demo (RU/TR) for Turkish residential management companies (001-init).",
   "license": "MIT",
+  "packageManager": "pnpm@12.28.0",
   "type": "module",
   "scripts": {
     "build": "next build",

@@ -30,7 +30,7 @@
 - Users can reset their individual session anytime via the «Сбросить демо» / «Demoyu sıfırla» button (`POST /api/demo/session/reset`).
 
 ## 4. Database Migration & Rollback Verification (M1 / T008)
-- Forward migration (`up()`): `src/migrations/0001_initial_expand.ts` creates `idempotency_keys` and its expiry index (`CREATE TABLE IF NOT EXISTS`).
+- Forward migration (`up()`): `src/migrations/20261211_144334_initial_expand.ts` creates `idempotency_keys` and its expiry index (`CREATE TABLE IF NOT EXISTS`).
 - Reversible rollback (`down()`): drops `idx_idempotency_keys_expires_at` and `idempotency_keys` (`DROP ... IF EXISTS`).
 - Automated verification: `npm test` runs `tests/unit/security-pipeline.test.ts` validating both `up()` and `down()`.
 

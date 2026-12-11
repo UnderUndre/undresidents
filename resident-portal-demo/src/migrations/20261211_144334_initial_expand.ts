@@ -4,8 +4,24 @@
  * and performance indexes on PostgreSQL 16.
  */
 
+import type { MigrateDownArgs } from '@payloadcms/db-postgres'
+import type { MigrateUpArgs } from '@payloadcms/db-postgres'
+import { sql } from '@payloadcms/db-postgres'
+
 export interface SqlExecutor {
   execute: (statement: string) => Promise<unknown>
+}
+
+type MigrationArg = SqlExecutor | MigrateDownArgs | MigrateUpArgs
+
+const runStatements = async (arg: MigrationArg, statements: readonly string[]): Promise<void> => {
+  for (const stmt of statements) {
+    if ('execute' in arg) {
+      await arg.execute(stmt)
+    } else {
+      await arg.db.execute(sql.raw(stmt))
+    }
+  }
 }
 
 export const INITIAL_EXPAND_UP_SQL: readonly string[] = [
@@ -25,14 +41,10 @@ export const INITIAL_EXPAND_DOWN_SQL: readonly string[] = [
   `DROP TABLE IF EXISTS idempotency_keys;`,
 ]
 
-export async function up(executor: SqlExecutor): Promise<void> {
-  for (const stmt of INITIAL_EXPAND_UP_SQL) {
-    await executor.execute(stmt)
-  }
+export async function up(arg: MigrationArg): Promise<void> {
+  await runStatements(arg, INITIAL_EXPAND_UP_SQL)
 }
 
-export async function down(executor: SqlExecutor): Promise<void> {
-  for (const stmt of INITIAL_EXPAND_DOWN_SQL) {
-    await executor.execute(stmt)
-  }
+export async function down(arg: MigrationArg): Promise<void> {
+  await runStatements(arg, INITIAL_EXPAND_DOWN_SQL)
 }
