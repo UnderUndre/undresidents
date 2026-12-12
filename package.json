@@ -7,7 +7,10 @@
   "scripts": {
     "dev": "tsx server.ts",
     "build": "vite build",
-    "start": "node server.ts",
+    "start": "tsx server.ts",
+    "demo:prod": "npm run build && pnpm --dir resident-portal-demo build --no-lint && tsx server.ts --prod",
+    "test:demos": "node scripts/smoke-demos.mjs",
+    "test:resident-flow": "node scripts/smoke-resident-flow.mjs",
     "lint": "tsc --noEmit",
     "test": "vitest run tests/",
     "check:licenses": "node scripts/check-licenses.mjs"
@@ -18,6 +21,7 @@
     "maplibre-gl": "^6.22.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "tsx": "^4.19.3",
     "vitest": "^5.1.2",
     "zod": "^4.6.7"
   },
@@ -29,7 +33,6 @@
     "@types/react-dom": "^19.0.3",
     "@vitejs/plugin-react": "^4.3.4",
     "tailwindcss": "^4.0.9",
-    "tsx": "^4.19.3",
     "typescript": "^5.7.3",
     "vite": "^6.1.1"
   }

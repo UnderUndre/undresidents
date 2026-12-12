@@ -24,6 +24,7 @@
     "@payloadcms/ui": "3.94.2",
     "clsx": "^2.1.1",
     "lucide-react": "^0.511.0",
+    "libsql": "0.4.7",
     "next": "15.4.11",
     "next-intl": "^4.1.0",
     "payload": "3.94.2",

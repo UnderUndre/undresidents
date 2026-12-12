@@ -1,20 +1,61 @@
 import crypto from 'node:crypto'
+import http from 'node:http'
 import path from 'node:path'
+import { rmSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import express from 'express'
+import type { Express } from 'express'
 import { createServer as createViteServer } from 'vite'
 import { getCountryPack } from './src/core/country-packs/registry.js'
 import { getProfilePolicy } from './src/core/profile-engine.js'
 import { submitLeadSchema, type OutboundFeedFormat, type PropertyRecord } from './src/core/types.js'
 import { logStructured } from './server/logger.js'
 import { assertNoTelegramPhishing, isPointInPolygon, platformStore } from './server/store.js'
+import { createResidentPortal, isResidentApiPath, isResidentPath, type ResidentHandler } from './server/resident-portal.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const PORT = Number(process.env.PORT ?? 3000)
-const IS_PROD = process.env.NODE_ENV === 'production'
+const PREFERRED_PORT = Number(process.env.PORT ?? 3000)
+const IS_PROD = process.env.NODE_ENV === 'production' || process.argv.includes('--prod')
+let activePort = PREFERRED_PORT
+
+let residentPortal: { handle: ResidentHandler } | null = null
 
 const FUB_WEBHOOK_SECRET = process.env.FUB_WEBHOOK_SECRET || crypto.randomBytes(32).toString('hex')
 const TELEGRAM_WEBHOOK_SECRET = process.env.TELEGRAM_WEBHOOK_SECRET || crypto.randomBytes(32).toString('hex')
+
+function readStringField(body: unknown, key: string): string | undefined {
+  if (typeof body !== 'object' || body === null) return undefined
+  const value = (body as Record<string, unknown>)[key]
+  return typeof value === 'string' ? value : undefined
+}
+
+async function probeJsonUrl(
+  url: string,
+): Promise<{ ok: boolean; status: number | null; body: unknown; error: string | null }> {
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(1_500) })
+    const text = await response.text()
+    let body: unknown = null
+    try {
+      body = JSON.parse(text)
+    } catch {
+      body = null
+    }
+    return {
+      ok: response.ok,
+      status: response.status,
+      body,
+      error: response.ok ? null : `HTTP ${response.status}`,
+    }
+  } catch (error) {
+    return {
+      ok: false,
+      status: null,
+      body: null,
+      error: error instanceof Error ? error.message : String(error),
+    }
+  }
+}
 
 export function createApiRouter(): express.Router {
   const router = express.Router()
@@ -468,14 +509,104 @@ export function createApiRouter(): express.Router {
     res.json(slice)
   })
 
+  router.get('/demos/status', async (req, res) => {
+    const publicUrl = `${req.protocol}://${req.get('host')}`
+
+    const [core, resident] = await Promise.all([
+      probeJsonUrl(`http://127.0.0.1:${activePort}/api/health`),
+      probeJsonUrl(`http://127.0.0.1:${activePort}/api/resident/health`),
+    ])
+
+    const coreHealthy = core.ok && readStringField(core.body, 'status') === 'ok'
+    const residentHealthy = resident.ok && readStringField(resident.body, 'db') === 'connected'
+
+    res.json({
+      core: {
+        url: publicUrl,
+        healthy: coreHealthy,
+        status: core.status,
+        error: core.error,
+      },
+      resident: {
+        url: publicUrl,
+        healthy: residentHealthy,
+        status: resident.status,
+        error: resident.error,
+      },
+    })
+  })
+
   return router
+}
+
+async function listenOnPort(app: Express, port: number): Promise<http.Server | null> {
+  const server = http.createServer(app)
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const onError = (error: NodeJS.ErrnoException) => reject(error)
+      server.once('error', onError)
+      server.listen(port, '0.0.0.0', () => {
+        server.off('error', onError)
+        resolve()
+      })
+    })
+    return server
+  } catch (error) {
+    server.close()
+    if (error instanceof Error && (error as NodeJS.ErrnoException).code === 'EADDRINUSE') {
+      return null
+    }
+    throw error
+  }
+}
+
+async function listenWithFallback(
+  app: Express,
+  preferredPort: number,
+  blockedPorts: Set<number>,
+): Promise<http.Server> {
+  for (let port = preferredPort; port <= 65535; port += 1) {
+    if (blockedPorts.has(port)) continue
+    const server = await listenOnPort(app, port)
+    if (server) {
+      const address = server.address()
+      activePort = address && typeof address === 'object' ? address.port : port
+      return server
+    }
+  }
+  throw new Error(
+    `No free port found from ${preferredPort} to 65535 (blocked: ${[...blockedPorts].join(', ')})`,
+  )
 }
 
 async function startServer() {
   const app = express()
   app.set('trust proxy', 1)
-  app.use(express.json({ limit: '1mb' }))
 
+  try {
+    rmSync(path.resolve(__dirname, '.demo-hub.json'), { force: true })
+  } catch {
+    // Stale state is optional.
+  }
+
+  const residentDir = path.join(__dirname, 'resident-portal-demo')
+  // The embedded Next server sees the same socket/loopback peer directly. Fail open
+  // for local demo traffic unless the operator explicitly configured a proxy.
+  process.env.CLIENT_IP_SOURCE = process.env.CLIENT_IP_SOURCE ?? 'direct'
+  residentPortal = await createResidentPortal(residentDir, !IS_PROD)
+  logStructured('info', 'server.resident_embedded', { dir: residentDir, dev: !IS_PROD })
+
+  // 001 APIs must see the raw request stream. Intercept them before Express body parsing.
+  app.use((req, res, next) => {
+    if (!residentPortal) return next()
+    const pathname = req.originalUrl.split('?')[0]
+    if (pathname.startsWith('/api/') && isResidentApiPath(pathname)) {
+      return residentPortal.handle(req, res)
+    }
+    next()
+  })
+
+  app.use(express.json({ limit: '1mb' }))
   app.use('/api', createApiRouter())
 
   // Serve MapLibre GL v6 module worker directly so Vite dev pre-bundling and prod builds never 404 on worker resolution
@@ -483,6 +614,12 @@ async function startServer() {
     res.type('application/javascript; charset=utf-8')
     res.setHeader('Cache-Control', 'public, max-age=86400')
     res.sendFile(path.resolve(__dirname, 'node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs'))
+  })
+
+  // The resident/management portal lives in the same process and shares the port.
+  app.use((req, res, next) => {
+    if (!residentPortal || !isResidentPath(req.path)) return next()
+    return residentPortal.handle(req, res)
   })
 
   if (!IS_PROD) {
@@ -499,9 +636,36 @@ async function startServer() {
     })
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    logStructured('info', 'server.started', { port: PORT, mode: IS_PROD ? 'production' : 'development' })
+  const server = await listenWithFallback(app, PREFERRED_PORT, new Set<number>())
+  if (activePort !== PREFERRED_PORT) {
+    logStructured('warn', 'server.port_fallback', {
+      from: PREFERRED_PORT,
+      to: activePort,
+      blocked: [],
+    })
+  }
+  logStructured('info', 'server.started', {
+    port: activePort,
+    mode: IS_PROD ? 'production' : 'development',
   })
+
+  writeFileSync(
+    path.resolve(__dirname, '.demo-hub.json'),
+    `${JSON.stringify(
+      {
+        coreUrl: `http://localhost:${activePort}`,
+        residentUrl: `http://localhost:${activePort}`,
+        corePort: activePort,
+        residentPort: activePort,
+        mode: IS_PROD ? 'production' : 'development',
+        merged: true,
+      },
+      null,
+      2,
+    )}\n`,
+  )
+
+  return server
 }
 
 if (process.env.VITEST !== 'true') {

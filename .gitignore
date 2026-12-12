@@ -382,3 +382,6 @@ test/evals/eval-results/runs/
 # Shared upgrade sources and publish list generated during CLI builds
 /packages/create-payload-app/src/upgrade-shared/
 /packages/codemod/src/upgrade-shared/
+
+# Local demo hub port state
+.demo-hub.json

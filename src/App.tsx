@@ -24,10 +24,11 @@ import { DemoSwitcherBar } from './components/DemoSwitcherBar.js'
 import { PrivateVaultView } from './components/PrivateVaultView.js'
 import { PropertyDetailModal } from './components/PropertyDetailModal.js'
 import { TopBar, type ActiveSection } from './components/TopBar.js'
+import { DemosLauncher } from './components/DemosLauncher.js'
 
 const InteractiveMap = lazy(() => import('./components/InteractiveMap.js'))
 
-export default function App() {
+function App() {
   const [tenants, setTenants] = useState<TenantShowcase[]>([])
   const [activeTenantSlug, setActiveTenantSlug] = useState<string>('dubai-meridian')
   const [activeProfile, setActiveProfile] = useState<TenantProfile>('urban_agency')
@@ -687,6 +688,16 @@ export default function App() {
               </p>
             </div>
           </div>
+
+          <div className="mt-8 flex flex-col gap-3 border-t border-[#F0EEE8] pt-5 text-[11px] text-[#78716C] sm:flex-row sm:items-center sm:justify-between">
+            <div>002 · Real Estate Payload Core — demo sandbox</div>
+            <a
+              href="/"
+              className="font-medium text-[#171717] underline underline-offset-4 hover:opacity-70"
+            >
+              Demo Hub · 001 + 002 →
+            </a>
+          </div>
         </div>
       </footer>
 
@@ -713,4 +724,15 @@ export default function App() {
       )}
     </div>
   )
+}
+
+export default function DemosApp() {
+  const pathname = typeof window === 'undefined' ? '/' : window.location.pathname
+
+  // Root is the hub by default. /demos stays as a direct alias. 002 lives at /core so
+  // the hub can link to it without looping back to itself.
+  const isDemosHub = pathname === '/' || pathname === '/index.html' || pathname === '/demos' || pathname.startsWith('/demos/')
+
+  if (isDemosHub) return <DemosLauncher />
+  return <App />
 }
