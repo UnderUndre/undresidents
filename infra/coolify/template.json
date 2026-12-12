@@ -1,0 +1,16 @@
+{
+  "name": "real-estate-payload-core",
+  "description": "Multi-Tenant Real Estate Platform (Wave 1: UAE, CY, ES, AM, TR, GE) with PostGIS 3.5, Redis 7, Compliance-as-a-Moat, and Atomic Portal Feeds.",
+  "category": "Real Estate / CMS",
+  "composeFile": "infra/docker/docker-compose.staging.yml",
+  "ports": [3000],
+  "healthcheck": "/api/health",
+  "requiredEnv": [
+    "DATABASE_URI",
+    "PAYLOAD_SECRET",
+    "POSTGRES_PASSWORD",
+    "FUB_WEBHOOK_SECRET",
+    "TELEGRAM_WEBHOOK_SECRET",
+    "TURNSTILE_SECRET_KEY"
+  ]
+}

@@ -1,0 +1,51 @@
+# Contour B: Standalone White-Label Agency Deployment (Zero Lock-In Handover)
+services:
+  agency-app:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      STANDALONE_TENANT_SLUG: ${STANDALONE_TENANT_SLUG:?Set STANDALONE_TENANT_SLUG}
+      DATABASE_URI: ${DATABASE_URI}
+      REDIS_URL: redis://agency-redis:6379
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET}
+    depends_on:
+      agency-postgres:
+        condition: service_healthy
+      agency-redis:
+        condition: service_healthy
+
+  agency-postgres:
+    image: postgis/postgis:17-3.5-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-agency_db}
+      POSTGRES_USER: ${POSTGRES_USER:-agency}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - agency_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-agency} -d ${POSTGRES_DB:-agency_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  agency-redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - agency_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  agency_pg_data:
+  agency_redis_data:

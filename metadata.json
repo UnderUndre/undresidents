@@ -1,0 +1,5 @@
+{
+  "name": "undresidents — Multilingual Resident Portal Demo",
+  "description": "Bilingual (RU/TR) resident communication and service request portal demo for residential complexes in Turkey, with isolated sandbox sessions, zero-PII ticket reporting, management triage, and KVKK-compliant pilot requests.",
+  "requestFramePermissions": []
+}

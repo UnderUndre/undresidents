@@ -1,15 +1,36 @@
 {
-  "name": "payload-cms-workspace",
+  "name": "undresidents-portal-demo",
   "version": "1.0.0",
   "private": true,
-  "workspaces": [
-    "resident-portal-demo"
-  ],
+  "type": "module",
+  "description": "Multilingual (RU/TR) Resident Portal Demo for residential complexes in Turkey.",
   "scripts": {
-    "dev": "npm run dev --workspace=resident-portal-demo",
-    "build": "npm run build --workspace=resident-portal-demo",
-    "start": "npm run start --workspace=resident-portal-demo",
-    "lint": "npm run lint --workspace=resident-portal-demo",
-    "test": "npm run test --workspace=resident-portal-demo"
+    "dev": "tsx server.ts",
+    "build": "vite build",
+    "start": "node server.ts",
+    "lint": "tsc --noEmit",
+    "test": "vitest run tests/",
+    "check:licenses": "node scripts/check-licenses.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "lucide-react": "^0.475.0",
+    "maplibre-gl": "^6.22.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.4",
+    "@types/react": "^19.0.6",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.9",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.1"
   }
 }
