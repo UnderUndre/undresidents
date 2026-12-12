@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: resident_portal_demo
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-demo_change_me}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U demo -d resident_portal_demo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATABASE_URI: postgres://demo:${POSTGRES_PASSWORD:-demo_change_me}@postgres:5432/resident_portal_demo
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+      # Replace these for a public deployment. They are demo defaults only.
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:-dev-only-change-me-0123456789abcdef0123456789abcdef}
+      SANDBOX_COOKIE_SECRET: ${SANDBOX_COOKIE_SECRET:-dev-only-change-me-fedcba0987654321fedcba0987654321}
+      CLIENT_IP_SOURCE: direct
+      REPLICA_COUNT: "1"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+volumes:
+  postgres-data:

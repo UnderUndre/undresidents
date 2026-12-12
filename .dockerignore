@@ -1,0 +1,14 @@
+.git
+.history
+.env
+.env.*
+!.env.example
+
+**/node_modules
+**/.next
+**/dist
+**/payload.db
+**/payload.db-*
+**/coverage
+**/*.log
+**/.demo-hub.json
