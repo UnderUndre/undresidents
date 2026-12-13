@@ -622,6 +622,12 @@ async function startServer() {
     return residentPortal.handle(req, res)
   })
 
+  // The resident portal's preset photos and source images are not in the root
+  // production bundle. Serve them from their source folders before the SPA fallback,
+  // otherwise Express returns index.html with a 200 and the browser shows broken images.
+  app.use('/presets', express.static(path.join(residentDir, 'public', 'presets')))
+  app.use('/src/assets', express.static(path.resolve(__dirname, 'src/assets')))
+
   if (!IS_PROD) {
     const vite = await createViteServer({
       server: { middlewareMode: true },
